@@ -74,9 +74,13 @@ clean['fuel'] = df['Engine Specs.Fuel:']
 clean['hp_per_ton'] = (clean['hp'] / clean['weight_kg']) * 1000
 clean['torque_per_ton'] = (clean['torque_nm'] / clean['weight_kg']) * 1000
 
-# 10. Καθαρισμός: αφαίρεση κενών στα βασικά pedía, outliers & ακριβών διπλοτύπων
+# 10. Καθαρισμός: αφαίρεση κενών στα βασικά πεδία, outliers & ακριβών διπλοτύπων
 clean = clean.dropna(subset=['accel_0_100', 'hp', 'weight_kg'])
-clean = clean[(clean['accel_0_100'] >= 1.8) & (clean['accel_0_100'] <= 25.0)]
+clean = clean[
+    (clean['accel_0_100'] >= 1.8) & (clean['accel_0_100'] <= 25.0) &
+    (clean['weight_kg'] >= 500) & (clean['weight_kg'] <= 3500) &
+    (clean['hp'] >= 30)
+]
 
 feature_cols = [
     'hp', 'torque_nm', 'weight_kg', 'drive_type', 'transmission_type',
